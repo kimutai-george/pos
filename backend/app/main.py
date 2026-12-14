@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api import auth, catalog, register, reports, sales, settings as settings_api
 from app.core.config import settings
-from app.services.uploads import UPLOAD_DIR
+from app.services.uploads import UPLOAD_DIR, USE_BLOB
 
 app = FastAPI(
     title=settings.app_name,
@@ -27,7 +27,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+# With Blob storage, images are served from the store's own URLs.
+if not USE_BLOB:
+    app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 api_prefix = settings.api_v1_prefix
 app.include_router(auth.router, prefix=api_prefix)

@@ -112,11 +112,22 @@ function splitClasses(className?: string): [outer: string, inner: string] {
 
 const INPUT_CLASS = "h-10 min-h-0 bg-surface px-3 text-sm focus:ring-3 focus:ring-brand/50";
 
-type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size">;
+type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
+  /** A decorative icon at the start of the field; pair it with a `pl-*` class. */
+  leftSection?: ReactNode;
+};
 
 export function Input({ className, ...props }: InputProps) {
   const [outer, inner] = splitClasses(className);
-  return <MantineInput className={outer} classNames={{ input: cn(INPUT_CLASS, inner) }} {...props} />;
+  return (
+    <MantineInput
+      className={outer}
+      classNames={{ input: cn(INPUT_CLASS, inner) }}
+      leftSectionPointerEvents="none"
+      leftSectionWidth={44}
+      {...props}
+    />
+  );
 }
 
 /** A password field with a show/hide toggle. */
@@ -126,9 +137,11 @@ export function PasswordInput({ className, ...props }: InputProps) {
     <MantinePasswordInput
       className={outer}
       classNames={{
-        input: "h-11 min-h-0 bg-surface text-sm focus-within:ring-3 focus-within:ring-brand/50",
+        input: "h-12 min-h-0 bg-surface text-sm focus-within:ring-3 focus-within:ring-brand/50",
         innerInput: cn("h-full px-3 text-sm", inner),
       }}
+      leftSectionPointerEvents="none"
+      leftSectionWidth={44}
       {...props}
     />
   );

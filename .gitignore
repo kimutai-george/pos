@@ -24,3 +24,10 @@ Thumbs.db
 frontend-backup-pre-mantine/
 .playwright-cli/
 *.tsbuildinfo
+
+# Vercel
+.vercel
+.env*.local
+
+.vercel
+.env*

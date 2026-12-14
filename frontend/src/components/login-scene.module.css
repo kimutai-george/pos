@@ -1,0 +1,278 @@
+/* Motion for the sign-in street scene (login-scene.tsx). SVG parts turn
+   around their own boxes, so each rule sets transform-box. */
+
+.cloud {
+  animation: drift 80s linear infinite;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-520px);
+  }
+  to {
+    transform: translateX(1300px);
+  }
+}
+
+.glow {
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 5s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+    transform: scale(1.12);
+  }
+}
+
+.star {
+  animation: twinkle 4s ease-in-out infinite;
+}
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.birds {
+  animation: fly 26s linear infinite;
+}
+@keyframes fly {
+  from {
+    transform: translate(-200px, 210px);
+  }
+  to {
+    transform: translate(1100px, 40px);
+  }
+}
+.flap {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flap 0.7s ease-in-out infinite;
+}
+@keyframes flap {
+  50% {
+    transform: scaleY(0.25);
+  }
+}
+
+/* The night street: shop fronts fall back so the lit glass stands out. */
+.dim {
+  filter: brightness(0.5) saturate(0.8);
+}
+.window {
+  animation: lit 9s steps(1, end) infinite;
+}
+@keyframes lit {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.25;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+
+.awning {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: flutter 3.6s ease-in-out infinite;
+}
+@keyframes flutter {
+  50% {
+    transform: scaleY(1.08) skewX(-1.2deg);
+  }
+}
+
+.sway,
+.swing,
+.flag {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: sway 3.2s ease-in-out infinite alternate;
+}
+.swing {
+  animation-duration: 2.2s;
+}
+.flag {
+  animation-duration: 1.4s;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+.bulb {
+  animation: bulb 1.8s ease-in-out infinite;
+}
+@keyframes bulb {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Contactless arcs: each one lights in turn, then all fade. */
+.signal {
+  opacity: 0;
+  animation: signal 2.6s ease-out infinite;
+}
+@keyframes signal {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  45% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.steam {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: steam 4.8s ease-out infinite;
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(26px, -90px) scale(1.9);
+  }
+}
+
+.balloon {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bob 4s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+.tree {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: rustle 5s ease-in-out infinite alternate;
+}
+@keyframes rustle {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* The van crosses, then waits out of sight before its next round. */
+.van {
+  animation: drive 16s linear infinite;
+}
+@keyframes drive {
+  0% {
+    transform: translateX(-700px);
+  }
+  70%,
+  100% {
+    transform: translateX(1500px);
+  }
+}
+.wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sign,
+.signBig,
+.open {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.sign {
+  font-size: 15px;
+}
+.signBig {
+  font-size: 22px;
+  letter-spacing: 0.22em;
+}
+.open {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* People who ask for less motion get the street standing still. */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .glow,
+  .star,
+  .twinkle,
+  .birds,
+  .flap,
+  .window,
+  .awning,
+  .sway,
+  .swing,
+  .flag,
+  .bulb,
+  .signal,
+  .steam,
+  .balloon,
+  .tree,
+  .van,
+  .wheel {
+    animation: none;
+  }
+  .birds {
+    transform: translate(300px, 150px);
+  }
+  .van {
+    transform: translateX(330px);
+  }
+  .signal {
+    opacity: 1;
+  }
+}

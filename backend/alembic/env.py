@@ -24,7 +24,7 @@ if config.config_file_name is not None:
 
 # The app's own DATABASE_URL is the single source of truth — alembic.ini's
 # sqlalchemy.url is left blank so it can never silently drift from .env.
-config.set_main_option("sqlalchemy.url", app_settings.database_url)
+config.set_main_option("sqlalchemy.url", app_settings.async_database_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 
