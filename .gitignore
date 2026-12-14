@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.env
+backend/uploads/
+
+# Node / Next
+node_modules/
+.next/
+out/
+.env.local
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local pre-migration backup and tool output
+frontend-backup-pre-mantine/
+.playwright-cli/
+*.tsbuildinfo

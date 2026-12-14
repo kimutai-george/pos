@@ -1,0 +1,152 @@
+/* Layer order: Mantine sits above Tailwind's reset but below its utilities,
+   so a `className` on a Mantine component always wins over the component's
+   own styles. */
+@layer theme, base, mantine, mantine-datatable, components, utilities;
+@import "tailwindcss";
+@import "@mantine/core/styles.layer.css";
+@import "@mantine/notifications/styles.layer.css";
+@import "mantine-datatable/styles.layer.css";
+
+/*
+  A quiet, light interface. Staff look at this all day, so the palette stays
+  low-contrast and calm; the one saturated colour is the primary action, held
+  back for "complete this sale".
+*/
+@theme {
+  --color-canvas: #f7f7f6;
+  --color-surface: #ffffff;
+  --color-line: #e6e5e1;
+  --color-ink: #16161a;
+  --color-ink-soft: #63636b;
+  --color-ink-faint: #8e8e97;
+  --color-brand: #1f6feb;
+  /* Derived from --color-brand (not a fixed hex) so a shop's runtime accent
+     color override also re-tints every "soft" badge/background that pairs
+     with it, instead of leaving them stuck on the default blue. */
+  --color-brand-soft: color-mix(in oklab, var(--color-brand) 12%, white);
+  --color-good: #0f7b40;
+  --color-good-soft: #e7f5ec;
+  --color-warn: #9a5b00;
+  --color-warn-soft: #fdf3e3;
+  --color-bad: #b4232a;
+  --color-bad-soft: #fdecec;
+
+  /* One radius scale shared by Tailwind's rounded-* utilities and the
+     Mantine theme (src/theme.ts). */
+  --radius-card: 0.75rem;
+  --radius-sm: 0.45rem;
+  --radius-md: 0.6rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.05rem;
+  --radius-2xl: 1.35rem;
+  --radius-3xl: 1.65rem;
+  --radius-4xl: 1.95rem;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  /* Ten-step scales for Mantine (src/theme.ts reads these by name). Each is
+     mixed from a single token, so overriding --color-brand on the document
+     root at runtime re-tints the whole brand scale with it. */
+  --brand-0: color-mix(in oklab, var(--color-brand) 8%, white);
+  --brand-1: color-mix(in oklab, var(--color-brand) 16%, white);
+  --brand-2: color-mix(in oklab, var(--color-brand) 30%, white);
+  --brand-3: color-mix(in oklab, var(--color-brand) 46%, white);
+  --brand-4: color-mix(in oklab, var(--color-brand) 64%, white);
+  --brand-5: color-mix(in oklab, var(--color-brand) 82%, white);
+  --brand-6: var(--color-brand);
+  --brand-7: color-mix(in oklab, var(--color-brand) 90%, black);
+  --brand-8: color-mix(in oklab, var(--color-brand) 78%, black);
+  --brand-9: color-mix(in oklab, var(--color-brand) 66%, black);
+
+  --good-0: color-mix(in oklab, var(--color-good) 8%, white);
+  --good-1: color-mix(in oklab, var(--color-good) 16%, white);
+  --good-2: color-mix(in oklab, var(--color-good) 30%, white);
+  --good-3: color-mix(in oklab, var(--color-good) 46%, white);
+  --good-4: color-mix(in oklab, var(--color-good) 64%, white);
+  --good-5: color-mix(in oklab, var(--color-good) 82%, white);
+  --good-6: var(--color-good);
+  --good-7: color-mix(in oklab, var(--color-good) 90%, black);
+  --good-8: color-mix(in oklab, var(--color-good) 78%, black);
+  --good-9: color-mix(in oklab, var(--color-good) 66%, black);
+
+  --warn-0: color-mix(in oklab, var(--color-warn) 8%, white);
+  --warn-1: color-mix(in oklab, var(--color-warn) 16%, white);
+  --warn-2: color-mix(in oklab, var(--color-warn) 30%, white);
+  --warn-3: color-mix(in oklab, var(--color-warn) 46%, white);
+  --warn-4: color-mix(in oklab, var(--color-warn) 64%, white);
+  --warn-5: color-mix(in oklab, var(--color-warn) 82%, white);
+  --warn-6: var(--color-warn);
+  --warn-7: color-mix(in oklab, var(--color-warn) 90%, black);
+  --warn-8: color-mix(in oklab, var(--color-warn) 78%, black);
+  --warn-9: color-mix(in oklab, var(--color-warn) 66%, black);
+
+  --bad-0: color-mix(in oklab, var(--color-bad) 8%, white);
+  --bad-1: color-mix(in oklab, var(--color-bad) 16%, white);
+  --bad-2: color-mix(in oklab, var(--color-bad) 30%, white);
+  --bad-3: color-mix(in oklab, var(--color-bad) 46%, white);
+  --bad-4: color-mix(in oklab, var(--color-bad) 64%, white);
+  --bad-5: color-mix(in oklab, var(--color-bad) 82%, white);
+  --bad-6: var(--color-bad);
+  --bad-7: color-mix(in oklab, var(--color-bad) 90%, black);
+  --bad-8: color-mix(in oklab, var(--color-bad) 78%, black);
+  --bad-9: color-mix(in oklab, var(--color-bad) 66%, black);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+    outline-color: color-mix(in oklab, var(--color-brand) 50%, transparent);
+  }
+  /* Hand-styled buttons and links (product tiles, chips, nav) get the same
+     keyboard focus ring as Mantine components. */
+  :where(a, button, [role="button"]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Numbers that sit in columns should line up. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* Print only the receipt: hide everything, then re-reveal just the
+     .print-receipt subtree and pin it to the page origin. Scoped with
+     :has() so pages without a receipt on screen print normally. */
+  body:has(.print-receipt) * {
+    visibility: hidden;
+  }
+  body:has(.print-receipt) .print-receipt,
+  body:has(.print-receipt) .print-receipt * {
+    visibility: visible;
+  }
+  .print-receipt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+}
+
+@media print {
+  /* The app shell reserves room for the navbar and header with padding;
+     both are hidden in print, so give that room back to the page. */
+  .mantine-AppShell-main {
+    padding: 0 !important;
+  }
+}
